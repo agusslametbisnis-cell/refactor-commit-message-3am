@@ -15,6 +15,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # Scorer gate: UTF-8 text of 1 to 160 characters, one line, not
+    # only white space. Fail loudly here rather than score Valid=0.
+    assert 1 <= len(ENTRY) <= 160, f"entry is {len(ENTRY)} characters"
+    assert "\n" not in ENTRY, "entry must be a single line"
+    assert ENTRY.strip(), "entry must not be only white space"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
